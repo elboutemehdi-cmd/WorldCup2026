@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>World Cup 2026 — Predictions</title>
+<style>
+:root{--green:#1D9E75;--green-dk:#0F6E56;--green-lt:#E1F5EE;--green-tx:#085041;--bg:#f5f7f5;--card:#fff;--bd:rgba(0,0,0,0.09);--bd2:rgba(0,0,0,0.18);--tx:#1a1a1a;--tx2:#6b7280;--tx3:#9ca3af;--r:12px;--rs:8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+header{background:#0a2e1f;color:#fff;padding:1.1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-ball{font-size:26px}
+.logo h1{font-size:15px;font-weight:700;letter-spacing:.02em}
+.logo p{font-size:11px;opacity:.55;margin-top:1px}
+.lang-pills{display:flex;gap:5px}
+.lbtn{padding:5px 12px;font-size:12px;border-radius:20px;border:1px solid rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.7);cursor:pointer;transition:all .15s}
+.lbtn.active{background:var(--green);border-color:var(--green);color:#fff}
+main{max-width:640px;margin:1.75rem auto;padding:0 1rem}
+.prog-wrap{margin-bottom:1.6rem}
+.prog-track{height:4px;background:var(--bd);border-radius:2px;margin-bottom:7px}
+.prog-fill{height:4px;background:var(--green);border-radius:2px;transition:width .4s ease}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2)}
+.step{display:none}.step.active{display:block}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--green);font-weight:700;margin-bottom:5px}
+h2.stitle{font-size:21px;font-weight:700;margin-bottom:5px}
+.ssub{font-size:13px;color:var(--tx2);margin-bottom:1.3rem;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1.2rem;margin-bottom:11px}
+.flabel{font-size:11px;color:var(--tx2);font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.field{width:100%;padding:9px 12px;border:1px solid var(--bd);border-radius:var(--rs);font-size:14px;color:var(--tx);background:var(--bg);font-family:inherit;transition:border-color .15s}
+.field:focus{outline:none;border-color:var(--green)}
+.trow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:11px}
+
+/* Team selector grids */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-bottom:1rem}
+.tc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);cursor:pointer;transition:all .15s;user-select:none}
+.tc:hover{border-color:var(--bd2);transform:translateY(-1px)}
+.tc.sel{border:2px solid var(--green);background:var(--green-lt)}
+.tc.sel .tn{color:var(--green-tx);font-weight:600}
+.tflag{width:44px;height:33px;object-fit:contain;border-radius:3px;border:1px solid var(--bd)}
+.tflag-emoji{font-size:32px;line-height:1}
+.tn{font-size:11px;color:var(--tx);text-align:center;line-height:1.3}
+
+/* Group matches */
+.mc{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:1rem 1.1rem;margin-bottom:9px}
+.mg{font-size:10px;color:var(--tx2);font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:9px}
+.mteams{display:flex;align-items:center;gap:5px}
+.mt{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;padding:9px 5px;border-radius:var(--rs);border:1px solid transparent;cursor:pointer;transition:all .15s}
+.mt:hover{background:var(--bg);border-color:var(--bd)}
+.mt.pk{background:var(--green-lt);border-color:var(--green)}
+.mt.pk .mtn{color:var(--green-tx);font-weight:600}
+.mtf{width:38px;height:28px;object-fit:contain;border-radius:2px;border:1px solid var(--bd)}
+.mtn{font-size:11px;color:var(--tx);text-align:center}
+.vs{font-size:11px;font-weight:700;color:var(--tx3);flex-shrink:0}
+.srow{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px;padding-top:9px;border-top:1px solid var(--bd)}
+.slbl{font-size:10px;color:var(--tx2)}
+.si{width:44px;height:34px;text-align:center;font-size:15px;font-weight:600;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bg);color:var(--tx);font-family:inherit}
+.si:focus{outline:none;border-color:var(--green)}
+.sdash{font-size:16px;color:var(--tx3)}
+
+.nav{display:flex;gap:8px;margin-top:1.4rem}
+.nb{flex:1;padding:11px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s}
+.nb:hover{background:var(--green-dk)}
+.bk{padding:11px 18px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--card);color:var(--tx2);font-size:14px;cursor:pointer;font-family:inherit}
+.bk:hover{background:var(--bg)}
+
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.sum-row:last-child{border:none}
+.slb{color:var(--tx2)}.svl{color:var(--tx);font-weight:500;display:flex;align-items:center;gap:6px}
+.svl img{width:20px;height:15px;object-fit:contain;border-radius:1px}
+
+.done-box{text-align:center;padding:3rem 1rem;background:var(--card);border:1px solid var(--bd);border-radius:var(--r)}
+.trophy{font-size:60px;margin-bottom:1rem}
+.done-box h2{font-size:22px;font-weight:700;margin-bottom:.5rem}
+.done-box p{font-size:14px;color:var(--tx2);margin-bottom:1.5rem;line-height:1.6}
+.rbtn{padding:9px 22px;border:1px solid var(--bd);border-radius:var(--rs);background:transparent;color:var(--tx);font-size:14px;cursor:pointer;font-family:inherit}
+footer{text-align:center;padding:1.5rem 1rem;font-size:11px;color:var(--tx3)}
+@media(max-width:480px){h2.stitle{font-size:17px}.tgrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.trow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span class="logo-ball">⚽</span>
+    <div><h1 id="hdr">World Cup 2026 — Predictions</h1><p id="hdrs">USA · Canada · Mexico · 48 teams · 104 matches</p></div>
+  </div>
+  <div class="lang-pills">
+    <button class="lbtn active" onclick="setLang('en')">English</button>
+    <button class="lbtn" onclick="setLang('fr')">Français</button>
+    <button class="lbtn" onclick="setLang('ar')">العربية</button>
+  </div>
+</header>
+
+<main>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="pbar" style="width:13%"></div></div>
+    <div class="prog-meta"><span id="slbl">Step 1 of 8</span><span id="spct">13%</span></div>
+  </div>
+
+  <!-- Step 0: Profile -->
+  <div class="step active" id="step-0">
+    <div class="eyebrow" id="e0">Your profile</div>
+    <h2 class="stitle" id="t0">Who are you?</h2>
+    <p class="ssub" id="s0">Tell us about yourself before making your picks.</p>
+    <div class="card">
+      <div class="trow">
+        <div><div class="flabel" id="ln">Name</div><input class="field" id="iname" placeholder="Your name"/></div>
+        <div><div class="flabel" id="ld">Team / Dept</div><input class="field" id="idept" placeholder="e.g. Marketing"/></div>
+      </div>
+      <div><div class="flabel" id="lnat">Nationality</div>
+        <select class="field" id="inat">
+          <option value="">Select...</option>
+          <option value="ma">Morocco 🇲🇦</option><option value="fr">France 🇫🇷</option>
+          <option value="br">Brazil 🇧🇷</option><option value="ar">Argentina 🇦🇷</option>
+          <option value="es">Spain 🇪🇸</option><option value="en">England 🏴󠁧󠁢󠁥󠁮󠁧󠁿</option>
+          <option value="de">Germany 🇩🇪</option><option value="pt">Portugal 🇵🇹</option>
+          <option value="us">USA 🇺🇸</option><option value="nl">Netherlands 🇳🇱</option>
+          <option value="ca">Canada 🇨🇦</option><option value="mx">Mexico 🇲🇽</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="nav"><button class="nb" onclick="go(1)" id="b0">Next →</button></div>
+  </div>
+
+  <!-- Step 1: Winner -->
+  <div class="step" id="step-1">
+    <div class="eyebrow" id="e1">The champion</div>
+    <h2 class="stitle" id="t1">Who wins the World Cup?</h2>
+    <p class="ssub" id="s1">Pick your champion — one team only.</p>
+    <div class="tgrid" id="g-winner"></div>
+    <div class="nav"><button class="bk" onclick="go(0)">←</button><button class="nb" onclick="go(2)" id="b1">Next →</button></div>
+  </div>
+
+  <!-- Step 2: Runner-up -->
+  <div class="step" id="step-2">
+    <div class="eyebrow" id="e2">The final</div>
+    <h2 class="stitle" id="t2">Runner-up</h2>
+    <p class="ssub" id="s2">Who loses in the final?</p>
+    <div class="tgrid" id="g-finalist"></div>
+    <div class="nav"><button class="bk" onclick="go(1)">←</button><button class="nb" onclick="go(3)" id="b2">Next →</button></div>
+  </div>
+
+  <!-- Step 3: Group matches A-F -->
+  <div class="step" id="step-3">
+    <div class="eyebrow" id="e3">Groups A – F</div>
+    <h2 class="stitle" id="t3">Group stage — Part 1</h2>
+    <p class="ssub" id="s3">Pick winners and scores for these group matches.</p>
+    <div id="gm-af"></div>
+    <div class="nav"><button class="bk" onclick="go(2)">←</button><button class="nb" onclick="go(4)" id="b3">Next →</button></div>
+  </div>
+
+  <!-- Step 4: Group matches G-L -->
+  <div class="step" id="step-4">
+    <div class="eyebrow" id="e4">Groups G – L</div>
+    <h2 class="stitle" id="t4">Group stage — Part 2</h2>
+    <p class="ssub" id="s4">Pick winners and scores for these group matches.</p>
+    <div id="gm-gl"></div>
+    <div class="nav"><button class="bk" onclick="go(3)">←</button><button class="nb" onclick="go(5)" id="b4">Next →</button></div>
+  </div>
+
+  <!-- Step 5: Top scorer -->
+  <div class="step" id="step-5">
+    <div class="eyebrow" id="e5">Golden boot</div>
+    <h2 class="stitle" id="t5">Top scorer</h2>
+    <p class="ssub" id="s5">Who gets the Golden Boot?</p>
+    <div class="tgrid" id="g-scorer"></div>
+    <div class="nav"><button class="bk" onclick="go(4)">←</button><button class="nb" onclick="go(6)" id="b5">Next →</button></div>
+  </div>
+
+  <!-- Step 6: Surprise -->
+  <div class="step" id="step-6">
+    <div class="eyebrow" id="e6">Dark horse</div>
+    <h2 class="stitle" id="t6">Best surprise team</h2>
+    <p class="ssub" id="s6">Which underdog goes furthest?</p>
+    <div class="tgrid" id="g-surprise"></div>
+    <div class="nav"><button class="bk" onclick="go(5)">←</button><button class="nb" onclick="go(7)" id="b6">Next →</button></div>
+  </div>
+
+  <!-- Step 7: Review -->
+  <div class="step" id="step-7">
+    <div class="eyebrow" id="e7">Almost done</div>
+    <h2 class="stitle" id="t7">Review & submit</h2>
+    <p class="ssub" id="s7">Check your predictions before submitting.</p>
+    <div class="card"><div id="summary"></div></div>
+    <div class="nav"><button class="bk" onclick="go(6)">←</button><button class="nb" onclick="submit()" id="b7">Submit predictions</button></div>
+  </div>
+
+  <!-- Done -->
+  <div class="step" id="step-done">
+    <div class="done-box">
+      <div class="trophy">🏆</div>
+      <h2 id="dt">Predictions submitted!</h2>
+      <p id="ds">Your picks are in. See you in July 2026!</p>
+      <button class="rbtn" onclick="restart()" id="rb">Start over</button>
+    </div>
+  </div>
+</main>
+<footer id="ft">World Cup 2026 · USA, Canada &amp; Mexico · June 11 – July 19, 2026</footer>
+
+<script>
+const F = 'https://flagcdn.com/40x30/';
+const allTeams = [
+  {id:'mx',name:'Mexico',cc:'mx'},{id:'kr',name:'South Korea',cc:'kr'},{id:'za',name:'South Africa',cc:'za'},{id:'cz',name:'Czech Republic',cc:'cz'},
+  {id:'ca',name:'Canada',cc:'ca'},{id:'ch',name:'Switzerland',cc:'ch'},{id:'qa',name:'Qatar',cc:'qa'},{id:'ba',name:'Bosnia',cc:'ba'},
+  {id:'br',name:'Brazil',cc:'br'},{id:'ma',name:'Morocco',cc:'ma'},{id:'ht',name:'Haiti',cc:'ht'},{id:'sct',name:'Scotland',cc:'gb-sct'},
+  {id:'us',name:'USA',cc:'us'},{id:'py',name:'Paraguay',cc:'py'},{id:'au',name:'Australia',cc:'au'},{id:'tr',name:'Turkey',cc:'tr'},
+  {id:'de',name:'Germany',cc:'de'},{id:'ec',name:'Ecuador',cc:'ec'},{id:'ci',name:"Côte d'Ivoire",cc:'ci'},{id:'cw',name:'Curaçao',cc:'cw'},
+  {id:'nl',name:'Netherlands',cc:'nl'},{id:'jp',name:'Japan',cc:'jp'},{id:'tn',name:'Tunisia',cc:'tn'},{id:'se',name:'Sweden',cc:'se'},
+  {id:'be',name:'Belgium',cc:'be'},{id:'eg',name:'Egypt',cc:'eg'},{id:'ir',name:'Iran',cc:'ir'},{id:'nz',name:'New Zealand',cc:'nz'},
+  {id:'es',name:'Spain',cc:'es'},{id:'uy',name:'Uruguay',cc:'uy'},{id:'sa',name:'Saudi Arabia',cc:'sa'},{id:'cv',name:'Cabo Verde',cc:'cv'},
+  {id:'fr',name:'France',cc:'fr'},{id:'sn',name:'Senegal',cc:'sn'},{id:'no',name:'Norway',cc:'no'},{id:'iq',name:'Iraq',cc:'iq'},
+  {id:'ar',name:'Argentina',cc:'ar'},{id:'dz',name:'Algeria',cc:'dz'},{id:'at',name:'Austria',cc:'at'},{id:'jo',name:'Jordan',cc:'jo'},
+  {id:'pt',name:'Portugal',cc:'pt'},{id:'co',name:'Colombia',cc:'co'},{id:'uz',name:'Uzbekistan',cc:'uz'},{id:'cd',name:'DR Congo',cc:'cd'},
+  {id:'en',name:'England',cc:'gb-eng'},{id:'hr',name:'Croatia',cc:'hr'},{id:'gh',name:'Ghana',cc:'gh'},{id:'pa',name:'Panama',cc:'pa'},
+];
+
+const scorers = [
+  {id:'mb',name:'Mbappé',cc:'fr'},{id:'vj',name:'Vinicius Jr',cc:'br'},{id:'jb',name:'Bellingham',cc:'gb-eng'},
+  {id:'ly',name:'Yamal',cc:'es'},{id:'er',name:'Haaland',cc:'no'},{id:'hk',name:'Kane',cc:'gb-eng'},
+  {id:'ah',name:'Hakimi',cc:'ma'},{id:'lm',name:'Messi',cc:'ar'},{id:'rs',name:'Salah',cc:'eg'},
+  {id:'os',name:'Osimhen',cc:'ng'},{id:'rc',name:'Ronaldo',cc:'pt'},{id:'rd',name:'Rodri',cc:'es'},
+];
+
+const groups = [
+  {id:'A',matches:[{id:'A1',h:{id:'mx',name:'Mexico',cc:'mx'},a:{id:'za',name:'South Africa',cc:'za'}},{id:'A2',h:{id:'kr',name:'South Korea',cc:'kr'},a:{id:'cz',name:'Czech Republic',cc:'cz'}}]},
+  {id:'B',matches:[{id:'B1',h:{id:'ca',name:'Canada',cc:'ca'},a:{id:'ba',name:'Bosnia',cc:'ba'}},{id:'B2',h:{id:'ch',name:'Switzerland',cc:'ch'},a:{id:'qa',name:'Qatar',cc:'qa'}}]},
+  {id:'C',matches:[{id:'C1',h:{id:'br',name:'Brazil',cc:'br'},a:{id:'ma',name:'Morocco',cc:'ma'}},{id:'C2',h:{id:'sct',name:'Scotland',cc:'gb-sct'},a:{id:'ht',name:'Haiti',cc:'ht'}}]},
+  {id:'D',matches:[{id:'D1',h:{id:'us',name:'USA',cc:'us'},a:{id:'py',name:'Paraguay',cc:'py'}},{id:'D2',h:{id:'au',name:'Australia',cc:'au'},a:{id:'tr',name:'Turkey',cc:'tr'}}]},
+  {id:'E',matches:[{id:'E1',h:{id:'de',name:'Germany',cc:'de'},a:{id:'ci',name:"Côte d'Ivoire",cc:'ci'}},{id:'E2',h:{id:'ec',name:'Ecuador',cc:'ec'},a:{id:'cw',name:'Curaçao',cc:'cw'}}]},
+  {id:'F',matches:[{id:'F1',h:{id:'nl',name:'Netherlands',cc:'nl'},a:{id:'se',name:'Sweden',cc:'se'}},{id:'F2',h:{id:'jp',name:'Japan',cc:'jp'},a:{id:'tn',name:'Tunisia',cc:'tn'}}]},
+  {id:'G',matches:[{id:'G1',h:{id:'be',name:'Belgium',cc:'be'},a:{id:'eg',name:'Egypt',cc:'eg'}},{id:'G2',h:{id:'ir',name:'Iran',cc:'ir'},a:{id:'nz',name:'New Zealand',cc:'nz'}}]},
+  {id:'H',matches:[{id:'H1',h:{id:'es',name:'Spain',cc:'es'},a:{id:'uy',name:'Uruguay',cc:'uy'}},{id:'H2',h:{id:'sa',name:'Saudi Arabia',cc:'sa'},a:{id:'cv',name:'Cabo Verde',cc:'cv'}}]},
+  {id:'I',matches:[{id:'I1',h:{id:'fr',name:'France',cc:'fr'},a:{id:'sn',name:'Senegal',cc:'sn'}},{id:'I2',h:{id:'no',name:'Norway',cc:'no'},a:{id:'iq',name:'Iraq',cc:'iq'}}]},
+  {id:'J',matches:[{id:'J1',h:{id:'ar',name:'Argentina',cc:'ar'},a:{id:'dz',name:'Algeria',cc:'dz'}},{id:'J2',h:{id:'at',name:'Austria',cc:'at'},a:{id:'jo',name:'Jordan',cc:'jo'}}]},
+  {id:'K',matches:[{id:'K1',h:{id:'pt',name:'Portugal',cc:'pt'},a:{id:'co',name:'Colombia',cc:'co'}},{id:'K2',h:{id:'uz',name:'Uzbekistan',cc:'uz'},a:{id:'cd',name:'DR Congo',cc:'cd'}}]},
+  {id:'L',matches:[{id:'L1',h:{id:'en',name:'England',cc:'gb-eng'},a:{id:'pa',name:'Panama',cc:'pa'}},{id:'L2',h:{id:'hr',name:'Croatia',cc:'hr'},a:{id:'gh',name:'Ghana',cc:'gh'}}]},
+];
+
+const L = {
+  en:{hdr:'World Cup 2026 — Predictions',hdrs:'USA · Canada · Mexico · 48 teams · 104 matches',sl:'Step %c of 8',done:'Complete',
+    e0:'Your profile',t0:'Who are you?',s0:'Tell us about yourself before making your picks.',b0:'Next →',
+    e1:'The champion',t1:'Who wins the World Cup?',s1:'Pick your champion — one team only.',b1:'Next →',
+    e2:'The final',t2:'Runner-up',s2:'Who loses in the final?',b2:'Next →',
+    e3:'Groups A – F',t3:'Group stage — Part 1',s3:'Pick winners and scores for these group matches.',b3:'Next →',
+    e4:'Groups G – L',t4:'Group stage — Part 2',s4:'Pick winners and scores for these group matches.',b4:'Next →',
+    e5:'Golden boot',t5:'Top scorer',s5:'Who gets the Golden Boot?',b5:'Next →',
+    e6:'Dark horse',t6:'Best surprise team',s6:'Which underdog goes furthest?',b6:'Next →',
+    e7:'Almost done',t7:'Review & submit',s7:'Check your predictions before submitting.',b7:'Submit predictions',
+    ln:'Name',ld:'Team / Dept',lnat:'Nationality',slbl:'Predicted score',
+    lwin:'World Cup winner',lfin:'Runner-up',lsco:'Top scorer',lsur:'Surprise team',
+    dt:'Predictions submitted!',ds:'Your picks are in. See you in July 2026!',rb:'Start over',
+    ft:'World Cup 2026 · USA, Canada & Mexico · June 11 – July 19, 2026'},
+  fr:{hdr:'Coupe du Monde 2026 — Pronostics',hdrs:'États-Unis · Canada · Mexique · 48 équipes · 104 matchs',sl:'Étape %c sur 8',done:'Terminé',
+    e0:'Votre profil',t0:'Qui êtes-vous ?',s0:'Quelques infos avant vos pronostics.',b0:'Suivant →',
+    e1:'Le champion',t1:'Qui gagne la Coupe du Monde ?',s1:'Choisissez votre champion.',b1:'Suivant →',
+    e2:'La finale',t2:'Finaliste (perdant)',s2:'Qui perd en finale ?',b2:'Suivant →',
+    e3:'Groupes A – F',t3:'Phase de groupes — Partie 1',s3:'Choisissez le vainqueur et le score de chaque match.',b3:'Suivant →',
+    e4:'Groupes G – L',t4:'Phase de groupes — Partie 2',s4:'Choisissez le vainqueur et le score de chaque match.',b4:'Suivant →',
+    e5:"Soulier d'or",t5:'Meilleur buteur',s5:"Qui décroche le Soulier d'Or ?",b5:'Suivant →',
+    e6:'Surprise',t6:'Équipe surprise',s6:'Quel outsider ira le plus loin ?',b6:'Suivant →',
+    e7:'Presque fini',t7:'Résumé & envoi',s7:"Vérifiez avant d'envoyer.",b7:'Envoyer mes pronostics',
+    ln:'Prénom',ld:'Équipe / Département',lnat:'Nationalité',slbl:'Score prédit',
+    lwin:'Vainqueur',lfin:'Finaliste',lsco:'Buteur',lsur:'Équipe surprise',
+    dt:'Pronostics envoyés !',ds:'Rendez-vous en juillet 2026 !',rb:'Recommencer',
+    ft:'Coupe du Monde 2026 · États-Unis, Canada & Mexique · 11 juin – 19 juillet 2026'},
+  ar:{hdr:'كأس العالم 2026 — التوقعات',hdrs:'الولايات المتحدة · كندا · المكسيك · 48 فريقاً · 104 مباريات',sl:'الخطوة %c من 8',done:'اكتمل',
+    e0:'ملفك',t0:'من أنت؟',s0:'أخبرنا عنك قبل تقديم توقعاتك.',b0:'التالي →',
+    e1:'البطل',t1:'من سيفوز بكأس العالم؟',s1:'اختر بطلك.',b1:'التالي →',
+    e2:'النهائي',t2:'الوصيف',s2:'من يخسر في النهائي؟',b2:'التالي →',
+    e3:'المجموعات A – F',t3:'دور المجموعات — الجزء 1',s3:'اختر الفائز والنتيجة لكل مباراة.',b3:'التالي →',
+    e4:'المجموعات G – L',t4:'دور المجموعات — الجزء 2',s4:'اختر الفائز والنتيجة لكل مباراة.',b4:'التالي →',
+    e5:'الحذاء الذهبي',t5:'الهداف',s5:'من يفوز بالحذاء الذهبي؟',b5:'التالي →',
+    e6:'المفاجأة',t6:'فريق المفاجأة',s6:'أي فريق صغير سيذهب بعيداً؟',b6:'التالي →',
+    e7:'اكتمل تقريباً',t7:'مراجعة وإرسال',s7:'تأكد من توقعاتك قبل الإرسال.',b7:'إرسال توقعاتي',
+    ln:'الاسم',ld:'الفريق / القسم',lnat:'الجنسية',slbl:'النتيجة المتوقعة',
+    lwin:'الفائز',lfin:'الوصيف',lsco:'الهداف',lsur:'فريق المفاجأة',
+    dt:'تم إرسال التوقعات!',ds:'نراكم في يوليو 2026!',rb:'ابدأ من جديد',
+    ft:'كأس العالم 2026 · يونيو 11 – يوليو 19, 2026'},
+};
+
+let lang='en', cur=0;
+let picks={winner:null,finalist:null,scorer:null,surprise:null,matches:{},scores:{}};
+
+function fi(cc){return F+cc+'.png'}
+function getTeam(id){return allTeams.find(t=>t.id===id)||scorers.find(t=>t.id===id)}
+
+function buildTeamGrid(containerId, list, pickKey){
+  const g=document.getElementById(containerId); if(!g) return;
+  g.innerHTML='';
+  list.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='tc'+(picks[pickKey]===t.id?' sel':'');
+    d.innerHTML=`<img class="tflag" src="${fi(t.cc)}" alt="${t.name}" onerror="this.style.display='none'"><div class="tn">${t.name}</div>`;
+    d.onclick=()=>{picks[pickKey]=t.id; buildTeamGrid(containerId,list,pickKey);};
+    g.appendChild(d);
+  });
+}
+
+function buildMatches(containerId, grpList){
+  const c=document.getElementById(containerId); if(!c) return;
+  const lb=L[lang]; c.innerHTML='';
+  grpList.forEach(grp=>{
+    grp.matches.forEach(m=>{
+      const mc=document.createElement('div'); mc.className='mc';
+      const sh=(picks.scores[m.id]||{}).h||'';
+      const sa=(picks.scores[m.id]||{}).a||'';
+      mc.innerHTML=`<div class="mg">Group ${grp.id}</div>
+<div class="mteams">
+  <div class="mt${picks.matches[m.id]===m.h.id?' pk':''}" onclick="pickM('${m.id}','${m.h.id}')">
+    <img class="mtf" src="${fi(m.h.cc)}" alt="${m.h.name}" onerror="this.style.display='none'">
+    <div class="mtn">${m.h.name}</div>
+  </div>
+  <span class="vs">vs</span>
+  <div class="mt${picks.matches[m.id]===m.a.id?' pk':''}" onclick="pickM('${m.id}','${m.a.id}')">
+    <img class="mtf" src="${fi(m.a.cc)}" alt="${m.a.name}" onerror="this.style.display='none'">
+    <div class="mtn">${m.a.name}</div>
+  </div>
+</div>
+<div class="srow"><span class="slbl">${lb.slbl}:</span>
+  <input class="si" type="number" min="0" max="20" placeholder="0" value="${sh}" oninput="saveS('${m.id}','h',this.value)">
+  <span class="sdash">–</span>
+  <input class="si" type="number" min="0" max="20" placeholder="0" value="${sa}" oninput="saveS('${m.id}','a',this.value)">
+</div>`;
+      c.appendChild(mc);
+    });
+  });
+}
+
+function pickM(mid,tid){picks.matches[mid]=tid; buildMatches('gm-af',groups.slice(0,6)); buildMatches('gm-gl',groups.slice(6));}
+function saveS(mid,side,v){if(!picks.scores[mid])picks.scores[mid]={};picks.scores[mid][side]=v;}
+
+function buildSummary(){
+  const lb=L[lang], box=document.getElementById('summary');
+  const name=document.getElementById('iname').value||'—';
+  const dept=document.getElementById('idept').value||'—';
+  const rows=[{l:lb.ln,v:name},{l:lb.ld,v:dept}];
+  if(picks.winner){const t=getTeam(picks.winner);rows.push({l:lb.lwin,v:`<img src="${fi(t.cc)}" style="width:20px;height:15px;object-fit:contain;vertical-align:middle"> ${t.name}`});}
+  if(picks.finalist){const t=getTeam(picks.finalist);rows.push({l:lb.lfin,v:`<img src="${fi(t.cc)}" style="width:20px;height:15px;object-fit:contain;vertical-align:middle"> ${t.name}`});}
+  if(picks.scorer){const t=getTeam(picks.scorer);rows.push({l:lb.lsco,v:`<img src="${fi(t.cc)}" style="width:20px;height:15px;object-fit:contain;vertical-align:middle"> ${t.name}`});}
+  if(picks.surprise){const t=getTeam(picks.surprise);rows.push({l:lb.lsur,v:`<img src="${fi(t.cc)}" style="width:20px;height:15px;object-fit:contain;vertical-align:middle"> ${t.name}`});}
+  groups.forEach(grp=>grp.matches.forEach(m=>{
+    if(picks.matches[m.id]){
+      const w=picks.matches[m.id]===m.h.id?m.h:m.a;
+      const sh=(picks.scores[m.id]||{}).h||'?';
+      const sa=(picks.scores[m.id]||{}).a||'?';
+      rows.push({l:`Group ${grp.id}: ${m.h.name} vs ${m.a.name}`,v:`<img src="${fi(w.cc)}" style="width:18px;height:14px;object-fit:contain;vertical-align:middle"> ${w.name} (${sh}–${sa})`});
+    }
+  }));
+  box.innerHTML=rows.map(r=>`<div class="sum-row"><span class="slb">${r.l}</span><span class="svl">${r.v}</span></div>`).join('');
+}
+
+function applyLabels(){
+  const lb=L[lang];
+  ['hdr','hdrs','ft','dt','ds','rb'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=lb[id]||lb[id.replace('-','')];});
+  document.getElementById('hdr').textContent=lb.hdr;
+  document.getElementById('hdrs').textContent=lb.hdrs;
+  document.getElementById('ft').textContent=lb.ft;
+  document.getElementById('dt').textContent=lb.dt;
+  document.getElementById('ds').textContent=lb.ds;
+  document.getElementById('rb').textContent=lb.rb;
+  document.getElementById('ln').textContent=lb.ln;
+  document.getElementById('ld').textContent=lb.ld;
+  document.getElementById('lnat').textContent=lb.lnat;
+  for(let i=0;i<8;i++){
+    const e=document.getElementById('e'+i),t=document.getElementById('t'+i),s=document.getElementById('s'+i),b=document.getElementById('b'+i);
+    if(e)e.textContent=lb['e'+i]; if(t)t.textContent=lb['t'+i]; if(s)s.textContent=lb['s'+i]; if(b)b.textContent=lb['b'+i];
+  }
+  const pct=Math.round((cur+1)/8*100);
+  document.getElementById('slbl').textContent=lb.sl.replace('%c',cur+1);
+  document.getElementById('spct').textContent=pct+'%';
+}
+
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lbtn').forEach((b,i)=>b.classList.toggle('active',['en','fr','ar'][i]===l));
+  document.body.style.direction=l==='ar'?'rtl':'ltr';
+  applyLabels();
+  buildTeamGrid('g-winner',allTeams,'winner');
+  buildTeamGrid('g-finalist',allTeams,'finalist');
+  buildTeamGrid('g-scorer',scorers,'scorer');
+  buildTeamGrid('g-surprise',allTeams,'surprise');
+  buildMatches('gm-af',groups.slice(0,6));
+  buildMatches('gm-gl',groups.slice(6));
+  if(cur===7)buildSummary();
+}
+
+function go(n){
+  document.getElementById('step-'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('step-'+cur).classList.add('active');
+  const pct=Math.round((n+1)/8*100);
+  document.getElementById('pbar').style.width=pct+'%';
+  document.getElementById('slbl').textContent=L[lang].sl.replace('%c',n+1);
+  document.getElementById('spct').textContent=pct+'%';
+  if(n===7)buildSummary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function submit(){
+  document.getElementById('step-7').classList.remove('active');
+  document.getElementById('step-done').classList.add('active');
+  document.getElementById('pbar').style.width='100%';
+  document.getElementById('slbl').textContent=L[lang].done;
+  document.getElementById('spct').textContent='100%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restart(){
+  picks={winner:null,finalist:null,scorer:null,surprise:null,matches:{},scores:{}};
+  cur=0;
+  document.getElementById('step-done').classList.remove('active');
+  document.getElementById('step-0').classList.add('active');
+  document.getElementById('pbar').style.width='13%';
+  document.getElementById('iname').value='';
+  document.getElementById('idept').value='';
+  setLang(lang);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+setLang('en');
+</script>
+</body>
+</html>
